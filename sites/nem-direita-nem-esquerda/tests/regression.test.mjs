@@ -42,7 +42,7 @@ test('HTML contains unique IDs, valid script, associated form labels and stable 
  const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(x=>x[1]);assert.equal(ids.length,new Set(ids).size);
  const script=html.match(/<script>\n([\s\S]*?)<\/script>/)[1];new vm.Script(script);
  for(const id of ['q','tema','level','uf','mun'])assert.ok(html.includes(`for="${id}"`));
- assert.ok(html.includes('rel="canonical" href="https://nem-direita-nem-esquerda-brasil.vercel.app/"'));
+ assert.ok(html.includes('rel="canonical" href="https://www.nemdireitaenemesquerda.com.br/"'));
 });
 test('Annual GDP only sums four quarters from a complete year',async()=>{
  const rows=[{},...['202501','202502','202503','202504','202601','202602'].map(D3C=>({D3C,D3N:D3C,V:'100'}))];

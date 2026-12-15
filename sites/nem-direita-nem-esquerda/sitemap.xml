@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://nem-direita-nem-esquerda-brasil.vercel.app/</loc><changefreq>daily</changefreq><priority>1.0</priority></url>
-  <url><loc>https://nem-direita-nem-esquerda-brasil.vercel.app/dados.json</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://www.nemdireitaenemesquerda.com.br/</loc></url>
+  <url><loc>https://www.nemdireitaenemesquerda.com.br/metodologia.html</loc></url>
+  <url><loc>https://www.nemdireitaenemesquerda.com.br/api-docs.html</loc></url>
 </urlset>
