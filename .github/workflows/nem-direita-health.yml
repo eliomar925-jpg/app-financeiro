@@ -1,6 +1,10 @@
 name: Nem Direita - Health Check
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/nem-direita-health.yml'
   schedule:
     - cron: '17 */6 * * *'
   workflow_dispatch:
@@ -8,10 +12,16 @@ on:
 jobs:
   health:
     runs-on: ubuntu-latest
+    env:
+      PORTAL_URL: https://www.nemdireitaenemesquerda.com.br
     steps:
       - name: Check public portal
         run: |
-          set -e
-          curl --fail --silent --show-error --location --max-time 30 https://nem-direita-nem-esquerda-brasil-m83fm8bez.vercel.app/ > /dev/null
-          curl --fail --silent --show-error --location --max-time 30 https://nem-direita-nem-esquerda-brasil-m83fm8bez.vercel.app/api/health > health.json
+          curl --fail --silent --show-error --location --max-time 30 \
+            --output /dev/null --write-out 'Homepage HTTP %{http_code}\n' "$PORTAL_URL/"
+      - name: Check health API
+        run: |
+          curl --fail --silent --show-error --location --max-time 30 \
+            --output health.json --write-out 'Health API HTTP %{http_code}\n' "$PORTAL_URL/api/health"
+          jq -e 'type == "object" and (.ok | type == "boolean") and (.services | type == "array" and length > 0)' health.json > /dev/null
           cat health.json
