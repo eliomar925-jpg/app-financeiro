@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://nem-direita-nem-esquerda-brasil.vercel.app/sitemap.xml
+Sitemap: https://www.nemdireitaenemesquerda.com.br/sitemap.xml

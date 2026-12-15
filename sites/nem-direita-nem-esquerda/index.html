@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0F6B4F">
 <title>Nem Direita, Nem Esquerda — Brasil em Dados</title>
-<meta name="description" content="Portal apartidário de pesquisa com dados oficiais do Brasil, estados e municípios: economia, trabalho, fiscal, educação, saúde, social e violência.">
-<link rel="canonical" href="https://nem-direita-nem-esquerda-brasil.vercel.app/">
+<meta name="description" content="Entenda o Brasil, seu estado e sua cidade com dados oficiais. Veja análises de inflação, desemprego e PIB e explore os indicadores no painel.">
+<link rel="canonical" href="https://www.nemdireitaenemesquerda.com.br/">
 <link rel="manifest" href="./manifest.webmanifest">
 <meta property="og:title" content="Nem Direita, Nem Esquerda — Brasil em Dados">
 <meta property="og:description" content="Pesquisa pública apartidária com indicadores oficiais do Brasil, estados e municípios.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://nem-direita-nem-esquerda-brasil.vercel.app/">
+<meta property="og:url" content="https://www.nemdireitaenemesquerda.com.br/">
 <style>
 :root{--bg:#f6f8f4;--bg2:#edf3ee;--card:#ffffff;--card2:#fbfcfa;--line:#d8e2db;--txt:#173b45;--mut:#66756f;--acc:#f2c94c;--ok:#2f7d57;--warn:#c99a2e;--danger:#b64b4b;--navy:#173f67;--navy2:#08243f;--green:#0f6b4f;--green2:#1d805f;--bluebr:#174a7e;--yellow:#f2c94c;--shadow:0 12px 34px rgba(18,63,103,.08)}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:
@@ -60,7 +60,8 @@ linear-gradient(180deg,var(--bg),var(--bg2));color:#22302d;font:15px/1.5 Inter,u
 @media(max-width:1120px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.grid3,.source-grid,.territorial{grid-template-columns:repeat(2,minmax(0,1fr))}.geo{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:900px){.wrap{width:auto;max-width:1240px;margin:0 auto;padding:20px}.tabs{position:sticky;top:0;left:auto;right:auto;bottom:auto;width:100%;max-height:none;height:auto;min-height:0;margin:0;padding:8px 10px;flex-direction:row;flex-wrap:nowrap;align-items:center;gap:7px;border-radius:0 0 14px 14px;overflow-x:auto;overflow-y:hidden;box-shadow:0 8px 22px rgba(8,36,63,.1)}.sidebarBrand,.navGroupLabel,.sidebarFoot{display:none}.navGroup{display:contents}.tabs .tab{flex:0 0 auto;width:auto;min-height:42px;white-space:nowrap;padding:9px 12px}}
 </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","name":"Nem Direita, Nem Esquerda — Brasil em Dados","description":"Portal apartidário de pesquisa com indicadores oficiais brasileiros.","url":"https://nem-direita-nem-esquerda-brasil.vercel.app/","creator":{"@type":"Organization","name":"Nem Direita, Nem Esquerda"},"spatialCoverage":"Brasil"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","name":"Nem Direita, Nem Esquerda — Brasil em Dados","description":"Portal apartidário de pesquisa com indicadores oficiais brasileiros.","url":"https://www.nemdireitaenemesquerda.com.br/","creator":{"@type":"Organization","name":"Nem Direita, Nem Esquerda"},"spatialCoverage":"Brasil"}</script>
+<link rel="stylesheet" href="./leituras.css">
 </head>
 <body><a class="skip" href="#pesquisa">Pular para a pesquisa</a>
 <nav class="tabs" aria-label="Navegação principal do portal">
@@ -97,22 +98,37 @@ linear-gradient(180deg,var(--bg),var(--bg2));color:#22302d;font:15px/1.5 Inter,u
 <header class="top heroShell">
 <div class="brasilMark"><span class="flagMini" aria-hidden="true"></span><span class="brasilWord">Brasil em dados</span></div>
 <div class="ey">Informação pública • sem torcida</div>
-<h1>Nem Direita,<br>Nem Esquerda.</h1>
-<p class="lead">Um retrato do Brasil por dados oficiais: economia, trabalho, contas públicas, educação, saúde, proteção social e violência — com prioridade para 2026 e contexto histórico quando necessário.</p>
+<h1>Entenda o Brasil,<br>seu estado e sua cidade.</h1>
+<p class="lead">O portal Nem Direita, Nem Esquerda reúne dados oficiais e explica o que eles mostram sobre preços, emprego, economia e serviços públicos.</p>
 <div class="yearRow">
 <span class="yearBadge">Brasil • referência 2026</span>
 <span class="pill live">Fontes oficiais</span>
 <span class="pill" id="fresh">Atualizando feeds...</span>
 <span class="pill">Sem ranking de governos</span>
-<span class="pill">Versão 2.0.3</span>
+<span class="pill">Versão 2.1.0</span>
 <span class="pill" id="scope">Brasil</span>
 </div>
 <div class="heroActions">
-<a class="heroLink primary" href="#pesquisa">Pesquisar o Brasil</a>
-<a class="heroLink" href="#macro">Macro Brasil</a>
+<a class="heroLink primary" href="#leituras">Ver análises</a>
+<a class="heroLink" href="#pesquisa">Consultar o painel</a>
 <a class="heroLink" href="./metodologia.html">Metodologia</a>
 </div>
 </header>
+
+<section class="panel" id="leituras" aria-labelledby="leituras-title">
+  <h2 id="leituras-title">Análises de indicadores</h2>
+  <div class="reading-grid">
+<a class="reading-card" href="./inflacao-no-brasil.html">
+      <strong>Inflação no Brasil</strong><span>IPCA do mês, acumulado em 12 meses e evolução dos preços.</span><b>Ler análise <span aria-hidden="true">→</span></b>
+    </a>
+<a class="reading-card" href="./desemprego-no-brasil.html">
+      <strong>Desemprego no Brasil e por estado</strong><span>Compare a taxa de desocupação do Brasil com a do seu estado.</span><b>Ler análise <span aria-hidden="true">→</span></b>
+    </a>
+<a class="reading-card" href="./pib-bahia-salvador.html">
+      <strong>PIB da Bahia e de Salvador</strong><span>Veja o tamanho das duas economias e a participação de Salvador no estado.</span><b>Ler análise <span aria-hidden="true">→</span></b>
+    </a>
+  </div>
+</section>
 
 <section class="panel" style="padding:14px 16px">
 <div class="ey">Atualidade dos dados</div>
@@ -480,8 +496,8 @@ linear-gradient(180deg,var(--bg),var(--bg2));color:#22302d;font:15px/1.5 Inter,u
 </section>
 
 <footer class="footer">
-<div class="status"><i></i><b>Versão 2.0.3 • portal de pesquisa pública</b></div>
-<p>Nem Direita, Nem Esquerda • Versão 2.0.3 • Dados oficiais • Metodologia explícita • Sem ranking de governos.</p>
+<div class="status"><i></i><b>Versão 2.1.0 • portal de pesquisa pública</b></div>
+<p>Nem Direita, Nem Esquerda • Versão 2.1.0 • Dados oficiais • Metodologia explícita • Sem ranking de governos.</p>
 <div class="footlinks"><a href="./metodologia.html">Metodologia</a><a href="./api-docs.html">API</a><a href="./fontes.json">Catálogo de fontes</a><a href="https://www.ibge.gov.br/" target="_blank" rel="noopener">IBGE</a><a href="https://www.bcb.gov.br/" target="_blank" rel="noopener">BCB</a><a href="https://www.gov.br/inep/" target="_blank" rel="noopener">Inep</a><a href="https://www.ipea.gov.br/atlasviolencia/" target="_blank" rel="noopener">Atlas da Violência</a></div>
 </footer>
 </main>
