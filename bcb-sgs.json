@@ -1,0 +1,65 @@
+{
+  "coletado_em": "2026-12-16T14:20:26.009494+00:00",
+  "series": {
+    "1": {
+      "data": "15/12/2026",
+      "valor": 5.7868,
+      "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.1/dados/ultimos/1?formato=json"
+    },
+    "4189": {
+      "data": "01/12/2026",
+      "valor": 13.65,
+      "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.4189/dados/ultimos/1?formato=json"
+    },
+    "4478": {
+      "data": "01/10/2026",
+      "valor": 9382811.7,
+      "url": "https://www3.bcb.gov.br/sgspub/rest/odata/Valores?$filter=CodigoSerie%20eq%204478&$orderby=Data%20desc&$top=1"
+    },
+    "4583": {
+      "data": "01/10/2026",
+      "valor": 75943.91,
+      "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.4583/dados/ultimos/1?formato=json"
+    },
+    "4616": {
+      "data": "01/10/2026",
+      "valor": 125000.97,
+      "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.4616/dados/ultimos/1?formato=json"
+    },
+    "4649": {
+      "data": "01/10/2026",
+      "valor": -49057.06,
+      "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.4649/dados/ultimos/1?formato=json"
+    },
+    "5727": {
+      "data": "01/10/2026",
+      "valor": 9.38,
+      "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.5727/dados/ultimos/1?formato=json"
+    },
+    "5760": {
+      "data": "01/10/2026",
+      "valor": 8.99,
+      "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.5760/dados/ultimos/1?formato=json"
+    },
+    "5793": {
+      "data": "01/10/2026",
+      "valor": 0.4,
+      "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.5793/dados/ultimos/1?formato=json"
+    },
+    "13621": {
+      "data": "15/12/2026",
+      "valor": 356986,
+      "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.13621/dados/ultimos/1?formato=json"
+    },
+    "13762": {
+      "data": "01/10/2026",
+      "valor": 83.28,
+      "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.13762/dados/ultimos/1?formato=json"
+    },
+    "23079": {
+      "data": "01/10/2026",
+      "valor": -2.34,
+      "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.23079/dados/ultimos/1?formato=json"
+    }
+  }
+}

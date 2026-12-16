@@ -1,8 +1,0 @@
-{
-  "name": "nem-direita-nem-esquerda-brasil",
-  "version": "2.1.0",
-  "private": true,
-  "type": "module",
-  "scripts": { "test": "node --test tests/regression.test.mjs" },
-  "engines": { "node": ">=22" }
-}
