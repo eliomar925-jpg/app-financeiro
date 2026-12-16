@@ -59,6 +59,47 @@ linear-gradient(180deg,var(--bg),var(--bg2));color:#22302d;font:15px/1.5 Inter,u
 .sidebarFoot{margin-top:auto;padding:12px 10px 4px;border-top:1px solid var(--line);color:var(--mut);font-size:12px;line-height:1.45}
 @media(max-width:1120px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.grid3,.source-grid,.territorial{grid-template-columns:repeat(2,minmax(0,1fr))}.geo{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:900px){.wrap{width:auto;max-width:1240px;margin:0 auto;padding:20px}.tabs{position:sticky;top:0;left:auto;right:auto;bottom:auto;width:100%;max-height:none;height:auto;min-height:0;margin:0;padding:8px 10px;flex-direction:row;flex-wrap:nowrap;align-items:center;gap:7px;border-radius:0 0 14px 14px;overflow-x:auto;overflow-y:hidden;box-shadow:0 8px 22px rgba(8,36,63,.1)}.sidebarBrand,.navGroupLabel,.sidebarFoot{display:none}.navGroup{display:contents}.tabs .tab{flex:0 0 auto;width:auto;min-height:42px;white-space:nowrap;padding:9px 12px}}
+
+.home-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(230px, .8fr);
+  align-items: center;
+  gap: clamp(22px, 4vw, 56px);
+  padding: clamp(24px, 4vw, 52px);
+  background: linear-gradient(125deg, #092f2a, #0e4f40 67%, #18435a);
+  color: #f8fcf9;
+}
+.home-intro::before, .home-intro::after { content: none; }
+.home-intro h1 { font-size: clamp(2.6rem, 5vw, 4.9rem); line-height: .99; }
+.home-intro .brasilWord { color: #f7d874; }
+.home-intro .lead { color: #d9eae3; font-size: clamp(1rem, 1.4vw, 1.15rem); }
+.home-intro .heroLink { padding: 11px 14px; font-size: .88rem; font-weight: 750; }
+.home-intro .heroLink.primary { color: #24321c; background: #f6d36c; }
+.home-intro .heroLink:focus-visible { outline-color: #f6d36c; }
+.home-pulse { padding: 18px 19px 10px; border: 1px solid #ffffff4d; border-radius: 16px; }
+.home-pulse h2 { font-size: 1.18rem; margin: 0 0 8px; }
+.home-pulse dl { margin: 0; }
+.home-pulse dl > div { padding: 8px 0; border-top: 1px solid #ffffff40; }
+.home-pulse dt { color: #d9eae3; font-size: .86rem; font-weight: 650; }
+.home-pulse dd { margin: 2px 0 0; }
+.home-pulse strong { display: block; color: #fff; font-size: 1.45rem; font-variant-numeric: tabular-nums; }
+.home-pulse small { color: #d9eae3; overflow-wrap: anywhere; }
+.home-status { display: flex; flex-wrap: wrap; gap: 5px 14px; margin: 0 0 24px; color: #435b51; font-size: .8rem; }
+.home-status a { color: #145a43; }
+#leituras, #pesquisa, #recorte { scroll-margin-top: 76px; }
+#leituras { padding: 0; border: 0; background: transparent; box-shadow: none; overflow: visible; }
+#leituras-title { margin: 0 0 12px; font-size: clamp(1.25rem, 2.4vw, 1.75rem); }
+#leituras .reading-card { min-height: 170px; background: #fff; border-top: 4px solid var(--green); }
+#leituras .reading-card:nth-child(2) { border-top-color: var(--bluebr); }
+#leituras .reading-card:nth-child(3) { border-top-color: #c2921c; }
+#leituras .reading-card:hover { background: #edf7f0; }
+#leituras .reading-card b { padding-top: 12px; }
+@media (max-width: 720px) {
+  .home-intro { grid-template-columns: minmax(0, 1fr); }
+  .home-intro h1 { font-size: clamp(2.25rem, 9vw, 3.6rem); }
+  #leituras .reading-grid { grid-template-columns: minmax(0, 1fr); }
+  #leituras .reading-card { min-height: 0; }
+}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","name":"Nem Direita, Nem Esquerda — Brasil em Dados","description":"Portal apartidário de pesquisa com indicadores oficiais brasileiros.","url":"https://www.nemdireitaenemesquerda.com.br/","creator":{"@type":"Organization","name":"Nem Direita, Nem Esquerda"},"spatialCoverage":"Brasil"}</script>
 <link rel="stylesheet" href="./leituras.css">
@@ -95,44 +136,50 @@ linear-gradient(180deg,var(--bg),var(--bg2));color:#22302d;font:15px/1.5 Inter,u
   <div class="sidebarFoot">Dados públicos.<br><b>Contexto claro.</b></div>
 </nav>
 <main class="wrap">
-<header class="top heroShell">
-<div class="brasilMark"><span class="flagMini" aria-hidden="true"></span><span class="brasilWord">Brasil em dados</span></div>
-<div class="ey">Informação pública • sem torcida</div>
-<h1>Entenda o Brasil,<br>seu estado e sua cidade.</h1>
-<p class="lead">O portal Nem Direita, Nem Esquerda reúne dados oficiais e explica o que eles mostram sobre preços, emprego, economia e serviços públicos.</p>
-<div class="yearRow">
-<span class="yearBadge">Brasil • referência 2026</span>
-<span class="pill live">Fontes oficiais</span>
-<span class="pill" id="fresh">Atualizando feeds...</span>
-<span class="pill">Sem ranking de governos</span>
-<span class="pill">Versão 2.1.0</span>
-<span class="pill" id="scope">Brasil</span>
-</div>
-<div class="heroActions">
-<a class="heroLink primary" href="#leituras">Ver análises</a>
-<a class="heroLink" href="#pesquisa">Consultar o painel</a>
-<a class="heroLink" href="./metodologia.html">Metodologia</a>
-</div>
+<header class="top heroShell home-intro">
+  <div>
+    <div class="brasilMark"><span class="flagMini" aria-hidden="true"></span><span class="brasilWord">Brasil em Dados</span></div>
+    <h1>Entenda o Brasil, seu estado e sua cidade.</h1>
+    <p class="lead">Consulte dados oficiais do portal Nem Direita, Nem Esquerda sobre inflação, trabalho, economia e serviços públicos.</p>
+    <div class="heroActions">
+      <a class="heroLink primary" href="#recorte">Explorar meu estado ou cidade</a>
+      <a class="heroLink" href="#leituras">Ler análises</a>
+    </div>
+  </div>
+  <section class="home-pulse" aria-labelledby="home-pulse-title">
+    <h2 id="home-pulse-title">Brasil em números</h2>
+    <dl>
+      <div><dt>Inflação em 12 meses</dt><dd><strong id="featuredIpca">—</strong><small id="featuredIpcaMeta">Consultando IBGE/SIDRA</small></dd></div>
+      <div><dt>Taxa de desemprego</dt><dd><strong id="featuredUnemployment">—</strong><small id="featuredUnemploymentMeta">Consultando IBGE/SIDRA</small></dd></div>
+      <div><dt>PIB ante o trimestre anterior</dt><dd><strong id="featuredGdp">—</strong><small id="featuredGdpMeta">Consultando IBGE/SIDRA</small></dd></div>
+    </dl>
+  </section>
 </header>
+<div class="home-status">
+  <span id="scope">Brasil</span>
+  <span id="fresh">Consultando fontes oficiais…</span>
+  <a href="./metodologia.html">Metodologia</a>
+</div>
 
-<section class="panel" id="leituras" aria-labelledby="leituras-title">
+<section id="leituras" aria-labelledby="leituras-title">
   <h2 id="leituras-title">Análises de indicadores</h2>
   <div class="reading-grid">
-<a class="reading-card" href="./inflacao-no-brasil.html">
-      <strong>Inflação no Brasil</strong><span>IPCA do mês, acumulado em 12 meses e evolução dos preços.</span><b>Ler análise <span aria-hidden="true">→</span></b>
+    <a class="reading-card" href="./inflacao-no-brasil.html">
+      <strong>Inflação no Brasil</strong>
+      <span>IPCA do mês, acumulado em 12 meses e evolução dos preços.</span>
+      <b>Ler análise <span aria-hidden="true">→</span></b>
     </a>
-<a class="reading-card" href="./desemprego-no-brasil.html">
-      <strong>Desemprego no Brasil e por estado</strong><span>Compare a taxa de desocupação do Brasil com a do seu estado.</span><b>Ler análise <span aria-hidden="true">→</span></b>
+    <a class="reading-card" href="./desemprego-no-brasil.html">
+      <strong>Desemprego no Brasil e por estado</strong>
+      <span>Compare a taxa de desocupação do Brasil com a do seu estado.</span>
+      <b>Ler análise <span aria-hidden="true">→</span></b>
     </a>
-<a class="reading-card" href="./pib-bahia-salvador.html">
-      <strong>PIB da Bahia e de Salvador</strong><span>Veja o tamanho das duas economias e a participação de Salvador no estado.</span><b>Ler análise <span aria-hidden="true">→</span></b>
+    <a class="reading-card" href="./pib-bahia-salvador.html">
+      <strong>PIB da Bahia e de Salvador</strong>
+      <span>Veja o tamanho das duas economias e a participação de Salvador no estado.</span>
+      <b>Ler análise <span aria-hidden="true">→</span></b>
     </a>
   </div>
-</section>
-
-<section class="panel" style="padding:14px 16px">
-<div class="ey">Atualidade dos dados</div>
-<p style="margin:5px 0 0"><b>2026 é a referência principal.</b> Quando um indicador oficial ainda não possui publicação de 2026, exibimos o último dado disponível e o respectivo ano de referência.</p>
 </section>
 
 <section class="panel" id="pesquisa">
@@ -146,8 +193,8 @@ linear-gradient(180deg,var(--bg),var(--bg2));color:#22302d;font:15px/1.5 Inter,u
 <div id="searchResults" class="source-grid" style="margin-top:12px"></div>
 </section>
 
-<section class="panel">
-<div class="ey">Recorte territorial</div>
+<section class="panel" id="recorte" aria-labelledby="recorte-title">
+<h2 id="recorte-title">Recorte territorial</h2>
 <div class="geo">
 <div class="field"><label for="level">Nível</label><select id="level"><option value="br">Brasil</option><option value="uf">Estado</option><option value="mun">Município / Cidade</option></select></div>
 <div class="field"><label for="uf">Estado</label><select id="uf" disabled><option>Selecione</option></select></div>
@@ -647,31 +694,34 @@ async function loadHealth(){
 const rh=document.getElementById('refreshHealth');if(rh)rh.onclick=loadHealth;
 loadHealth();
 
-async function loadIBGE(){
-  const get=async serie=>{const r=await fetch('./api/ibge?serie='+serie);if(!r.ok)throw new Error(serie);return r.json()};
-  try{
-    const d=await get('desemprego');
-    const v=Number(d.valor).toLocaleString('pt-BR',{minimumFractionDigits:1,maximumFractionDigits:1})+'%';
-    if(document.getElementById('unemployment'))unemployment.textContent=v;
-    if(document.getElementById('unemployment2'))unemployment2.textContent=v;
-    if(document.getElementById('unemploymentMeta'))unemploymentMeta.textContent=(d.periodo||'último período')+' • IBGE/SIDRA';
-    if(document.getElementById('unemployment2Meta'))unemployment2Meta.textContent=(d.periodo||'último período')+' • IBGE/SIDRA';
-  }catch(e){for(const id of ['unemployment','unemployment2']){document.getElementById(id).textContent='—';document.getElementById(id+'Meta').textContent='Fonte temporariamente indisponível.'}}
-  try{
-    const d=await get('ipca12m');
-    const v=Number(d.valor).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})+'%';
-    if(document.getElementById('ipca12'))ipca12.textContent=v;
-    if(document.getElementById('ipca12b'))ipca12b.textContent=v;
-    if(document.getElementById('ipca12Meta'))ipca12Meta.textContent=(d.periodo||'último mês')+' • IBGE/SIDRA';
-    if(document.getElementById('ipca12bMeta'))ipca12bMeta.textContent=(d.periodo||'último mês')+' • IBGE/SIDRA';
-  }catch(e){for(const id of ['ipca12','ipca12b']){document.getElementById(id).textContent='—';document.getElementById(id+'Meta').textContent='Fonte temporariamente indisponível.'}}
-  try{
-    const d=await get('pib_trimestre');
-    const n=Number(d.valor),v=(n>=0?'+':'')+n.toLocaleString('pt-BR',{minimumFractionDigits:1,maximumFractionDigits:1})+'%';
-    if(document.getElementById('pibQoq'))pibQoq.textContent=v;
-    pibQoqEconomia.textContent=v;pibQoqEconomiaMeta.textContent=d.periodo+' • IBGE/SIDRA';
-    if(document.getElementById('pibQoqMeta'))pibQoqMeta.textContent=(d.periodo||'último trimestre')+' • vs. trimestre anterior • IBGE/SIDRA';
-  }catch(e){for(const id of ['pibQoq','pibQoqEconomia']){document.getElementById(id).textContent='—';document.getElementById(id+'Meta').textContent='Fonte temporariamente indisponível.'}}
+async function loadIBGE() {
+  const series = [
+    { name: 'desemprego', ids: ['unemployment', 'unemployment2', 'featuredUnemployment'], precision: 1 },
+    { name: 'ipca12m', ids: ['ipca12', 'ipca12b', 'featuredIpca'], precision: 2 },
+    { name: 'pib_trimestre', ids: ['pibQoq', 'pibQoqEconomia', 'featuredGdp'], precision: 1, signDisplay: 'always' }
+  ];
+  await Promise.all(series.map(async ({ name, ids, precision, signDisplay }) => {
+    let value = '—';
+    let meta = 'Fonte temporariamente indisponível.';
+    try {
+      const response = await fetch('./api/ibge?serie=' + name);
+      if (!response.ok) throw new Error(name);
+      const data = await response.json();
+      if (!Number.isFinite(data.valor)) throw new Error(name);
+      value = data.valor.toLocaleString('pt-BR', {
+        minimumFractionDigits: precision,
+        maximumFractionDigits: precision,
+        signDisplay
+      }) + '%';
+      meta = (data.periodo || 'Último período disponível') + ' • IBGE/SIDRA';
+    } catch {
+      // The article links and territorial controls remain usable while a source is down.
+    }
+    for (const id of ids) {
+      document.getElementById(id).textContent = value;
+      document.getElementById(id + 'Meta').textContent = meta;
+    }
+  }));
 }
 loadIBGE();setInterval(loadIBGE,900000);
 
