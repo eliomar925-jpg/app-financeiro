@@ -69,3 +69,18 @@ test('Per-capita GDP catalog does not relabel the latest official 2023 series as
 test('Invalid series and malformed municipality are rejected before availability checks',async()=>{
  for(const query of [{serie:'constructor',level:'mun',id:'2927408'},{serie:'rendimento',level:'mun',id:'29'}]){const r=await call(ibge,query,()=>{throw Error('must not fetch')});assert.equal(r.code,400);}
 });
+
+test('BCB uses the official SGS OData series when BCData denies the request', async () => {
+ const result = await call(bcb, { serie: 'selic' }, async target => {
+  const url = new URL(target);
+  if (url.hostname === 'api.bcb.gov.br') return { ok: false, status: 403 };
+  assert.equal(url.hostname, 'www3.bcb.gov.br');
+  assert.equal(url.searchParams.get('$filter'), 'CodigoSerie eq 4189');
+  assert.equal(url.searchParams.get('$orderby'), 'Data desc');
+  return { ok: true, json: async () => ({ value: [{ CodigoSerie: 4189, Data: '2026-12-01', Valor: 13.65 }] }) };
+ });
+ assert.equal(result.code, 200);
+ assert.equal(result.body.valor, 13.65);
+ assert.equal(result.body.periodo, '01/12/2026');
+ assert.equal(result.body.unidade, '% a.a.');
+});

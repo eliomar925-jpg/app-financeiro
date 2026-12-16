@@ -1,0 +1,40 @@
+name: Atualiza séries do Banco Central
+
+on:
+  schedule:
+    - cron: '19 9,15,21 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main, portal/previa-cloudflare-workers]
+    paths:
+      - '.github/workflows/brasil-em-dados-bcb.yml'
+      - 'sites/nem-direita-nem-esquerda/scripts/collect-bcb.mjs'
+      - 'sites/nem-direita-nem-esquerda/lib/bcb-sgs.js'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: brasil-em-dados-bcb
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Consultar as séries oficiais
+        run: node sites/nem-direita-nem-esquerda/scripts/collect-bcb.mjs "$RUNNER_TEMP/bcb-sgs.json"
+      - name: Publicar a coleta validada
+        run: |
+          git fetch --no-tags origin refs/heads/dados-publicos-bcb
+          git worktree add --detach "$RUNNER_TEMP/bcb-data" FETCH_HEAD
+          cp "$RUNNER_TEMP/bcb-sgs.json" "$RUNNER_TEMP/bcb-data/bcb-sgs.json"
+          cd "$RUNNER_TEMP/bcb-data"
+          git add bcb-sgs.json
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Atualiza séries oficiais SGS'
+          git push origin HEAD:refs/heads/dados-publicos-bcb
