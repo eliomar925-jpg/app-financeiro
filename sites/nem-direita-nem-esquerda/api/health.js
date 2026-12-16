@@ -12,7 +12,8 @@ export default async function handler(req,res){
     const started=Date.now();
     try{
       if (name === 'BCB') {
-        await latestSgsValue(13762);
+        const readSgs = req.latestSgsValue ?? latestSgsValue;
+        await readSgs(13762);
         out.services.push({name,ok:true,status:200,ms:Date.now()-started});
         return;
       }

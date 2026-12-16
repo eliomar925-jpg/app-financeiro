@@ -1,3 +1,4 @@
+import { readPublishedSgs } from './published-sgs.mjs';
 import bcb from '../api/bcb.js';
 import health from '../api/health.js';
 import ibge from '../api/ibge.js';
@@ -52,7 +53,7 @@ export default {
     };
 
     try {
-      await handler({ query: Object.fromEntries(url.searchParams) }, reply);
+      await handler({ query: Object.fromEntries(url.searchParams), latestSgsValue: readPublishedSgs }, reply);
       if (body === undefined) throw new Error('API sem resposta');
       return new Response(request.method === 'HEAD' ? null : body, { status, headers });
     } catch {

@@ -1,3 +1,5 @@
+export const BCB_SERIES={divida:13762,selic:4189,cambio:1,reservas:13621,primario_pib:5793,nominal_pib:5727,juros_pib:5760,conta_corrente_pib:23079,primario_rs:4649,juros_rs:4616,nominal_rs:4583,dlsp_rs:4478};
+
 function normalize(data, valor, url) {
   if (!/^\d{2}\/\d{2}\/\d{4}$/.test(data)
       || !/^[-+]?\d+(?:\.\d+)?$/.test(String(valor))
