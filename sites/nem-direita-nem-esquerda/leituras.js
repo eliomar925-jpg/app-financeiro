@@ -36,8 +36,8 @@ async function showIndicator(card, parameters, signal) {
   }
 }
 
-function renderHistory(list, history) {
-  const months = Array.isArray(history) ? history.filter(isObservation).slice(-12) : [];
+function renderHistory(list, history, limit = 12) {
+  const months = Array.isArray(history) ? history.filter(isObservation).slice(-limit) : [];
   const scale = Math.max(...months.map(month => Math.abs(month.valor)), 0.01);
 
   for (const { periodo, valor } of months) {
@@ -58,6 +58,20 @@ function renderHistory(list, history) {
     list.append(item);
   }
   return months.length;
+}
+
+const coverHistory = document.querySelector('#capa-ipca-history');
+if (coverHistory) {
+  const status = document.querySelector('#capa-ipca-status');
+  status.textContent = 'Consultando a série oficial…';
+  officialGet('./api/ibge?serie=ipca_mensal&historico=1')
+    .then(data => {
+      const count = renderHistory(coverHistory, data.historico, 6);
+      status.textContent = count
+        ? 'A linha central marca zero.'
+        : 'Histórico temporariamente indisponível.';
+    })
+    .catch(() => { status.textContent = 'Histórico temporariamente indisponível.'; });
 }
 
 const monthCard = document.querySelector('#ipca-month');

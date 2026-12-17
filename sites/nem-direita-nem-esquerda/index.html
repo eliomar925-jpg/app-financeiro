@@ -64,6 +64,7 @@ linear-gradient(180deg,var(--bg),var(--bg2));color:#22302d;font:15px/1.5 Inter,u
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","name":"Nem Direita, Nem Esquerda — Brasil em Dados","description":"Portal apartidário de pesquisa com indicadores oficiais brasileiros.","url":"https://www.nemdireitaenemesquerda.com.br/","creator":{"@type":"Organization","name":"Nem Direita, Nem Esquerda"},"spatialCoverage":"Brasil"}</script>
 <link rel="stylesheet" href="./leituras.css">
 <link rel="stylesheet" href="./capa.css">
+<script src="./leituras.js" defer></script>
 </head>
 <body><a class="skip" href="#pesquisa">Pular para a pesquisa</a>
 <nav class="tabs" aria-label="Navegação principal do portal">
@@ -129,28 +130,45 @@ linear-gradient(180deg,var(--bg),var(--bg2));color:#22302d;font:15px/1.5 Inter,u
 </div>
 
 <section id="leituras" aria-labelledby="leituras-title">
-  <h2 id="leituras-title">Análises de indicadores</h2>
-  <div class="reading-grid">
-    <a class="reading-card" href="./inflacao-no-brasil.html">
-      <strong>Inflação no Brasil</strong>
-      <span>IPCA do mês, acumulado em 12 meses e evolução dos preços.</span>
-      <b>Ler análise <span aria-hidden="true">→</span></b>
-    </a>
-    <a class="reading-card" href="./desemprego-no-brasil.html">
-      <strong>Desemprego no Brasil e por estado</strong>
-      <span>Compare a taxa de desocupação do Brasil com a do seu estado.</span>
-      <b>Ler análise <span aria-hidden="true">→</span></b>
-    </a>
-    <a class="reading-card" href="./pib-bahia-salvador.html">
-      <strong>PIB da Bahia e de Salvador</strong>
-      <span>Veja o tamanho das duas economias e a participação de Salvador no estado.</span>
-      <b>Ler análise <span aria-hidden="true">→</span></b>
-    </a>
+  <h2 id="leituras-title">Dados em contexto</h2>
+  <div class="capa-leituras">
+    <article class="analise-principal" aria-labelledby="analise-ipca-title">
+      <div class="analise-apresentacao">
+        <p class="analise-editoria">Preços</p>
+        <h3 id="analise-ipca-title">O que o IPCA diz sobre o custo de vida?</h3>
+        <p>Veja como os preços variaram mês a mês e entenda por que sua cesta pode encarecer em um ritmo diferente.</p>
+        <a class="analise-acao" href="./inflacao-no-brasil.html">Ler análise da inflação <span aria-hidden="true">→</span></a>
+      </div>
+      <figure class="analise-grafico" aria-labelledby="capa-ipca-title">
+        <figcaption>
+          <strong id="capa-ipca-title">IPCA mensal no Brasil</strong>
+          <span>Variação nos seis períodos mais recentes</span>
+        </figcaption>
+        <p id="capa-ipca-status" role="status"></p>
+        <ol class="data-chart" id="capa-ipca-history" aria-label="Variações mensais do IPCA"></ol>
+        <a href="https://sidra.ibge.gov.br/tabela/1737">Fonte IBGE/SIDRA</a>
+        <noscript><p>Veja a série na tabela oficial do IBGE.</p></noscript>
+      </figure>
+    </article>
+    <div class="analises-secundarias">
+      <article>
+        <p class="analise-editoria">Trabalho</p>
+        <h3>Como o desemprego varia entre os estados?</h3>
+        <p>Compare a taxa do seu estado com a média nacional.</p>
+        <a class="analise-acao" href="./desemprego-no-brasil.html">Comparar desemprego <span aria-hidden="true">→</span></a>
+      </article>
+      <article>
+        <p class="analise-editoria">Economia local</p>
+        <h3>Quanto Salvador representa na economia da Bahia?</h3>
+        <p>Veja o PIB de Salvador e seu peso no total do estado.</p>
+        <a class="analise-acao" href="./pib-bahia-salvador.html">Ver PIB da Bahia e de Salvador <span aria-hidden="true">→</span></a>
+      </article>
+    </div>
   </div>
 </section>
 
-<section class="panel" id="pesquisa">
-<div class="ey">Pesquisa pública</div>
+<section class="panel" id="pesquisa" aria-labelledby="pesquisa-title">
+<h2 id="pesquisa-title">Pesquisar indicadores</h2>
 <div class="geo" >
 <div class="field"><label for="q">Buscar tema, indicador ou conceito</label><input id="q" placeholder="Ex.: desemprego, Ideb, dívida, homicídios..." style="border:1px solid var(--line);background:#ffffff;color:#1f2a35;padding:10px 12px;border-radius:10px"></div>
 <div class="field"><label for="tema">Tema</label><select id="tema"><option value="">Todos</option><option>Demografia</option><option>Economia</option><option>Trabalho</option><option>Fiscal</option><option>Educação</option><option>Saúde</option><option>Violência</option><option>Social</option><option>Macroeconomia</option><option>Setor Externo</option></select></div>
