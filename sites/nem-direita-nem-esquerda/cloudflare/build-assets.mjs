@@ -3,7 +3,7 @@ import { cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 const root = new URL('../', import.meta.url);
 const output = new URL('./public/', import.meta.url);
 const publicFiles = [
-  '404.html', 'ads.txt', 'api-docs.html', 'dados.json', 'desemprego-no-brasil.html',
+  '404.html', 'ads.txt', 'api-docs.html', 'bandeira-brasil.webp', 'capa.css', 'dados.json', 'desemprego-no-brasil.html',
   'fontes.json', 'index.html', 'indicadores.js', 'inflacao-no-brasil.html',
   'leituras.css', 'leituras.js', 'manifest.webmanifest', 'metodologia.html',
   'pib-bahia-salvador.html', 'privacidade.html', 'robots.txt', 'sitemap.xml', 'sw.js',
