@@ -82,65 +82,109 @@
 .home-intro .heroLink.primary:hover { background: #fff0af; }
 .home-intro .heroLink:focus-visible { outline-color: var(--hero-gold); }
 
+@property --flag-phase {
+  syntax: "<angle>";
+  inherits: true;
+  initial-value: 36deg;
+}
+
 .flag-stage {
   display: grid;
   place-items: center;
   position: relative;
   min-width: 0;
-  width: min(100%, 318px);
+  width: min(100%, 336px);
   aspect-ratio: 1.24;
   justify-self: center;
   perspective: 800px;
+  isolation: isolate;
 }
 .flag-orbit {
   position: absolute;
-  inset: 5% 9%;
-  border: 1px solid #bbf4d24c;
+  inset: 4% 10%;
+  border: 1px solid #b6f8d83d;
   border-radius: 50%;
-  background:
-    radial-gradient(circle at 50% 50%, #ecffd50c, transparent 62%),
-    repeating-radial-gradient(circle at 50% 50%, transparent 0 26px, #bbf4d21c 27px, transparent 28px 37px);
-  transform: rotate(-15deg);
+  background: radial-gradient(ellipse, #74efc320 0, #4adfba13 39%, transparent 72%);
+  transform: rotate(-18deg);
 }
 .flag-orbit::before,
 .flag-orbit::after {
   position: absolute;
   content: "";
-  width: 7px;
-  height: 7px;
   border-radius: 50%;
 }
 .flag-orbit::before {
-  top: 13%;
-  right: 18%;
-  background: var(--hero-gold);
-  box-shadow: 0 0 18px #ffdc76;
+  inset: 8%;
+  border: 1px dashed #b9f1d633;
 }
 .flag-orbit::after {
-  bottom: 15%;
-  left: 15%;
-  background: var(--hero-mint);
-  box-shadow: 0 0 12px #a0fbd3;
+  top: 16%;
+  right: 13%;
+  width: 6px;
+  height: 6px;
+  background: var(--hero-gold);
+  box-shadow: 0 0 13px #ffdc76b0;
 }
 .bandeira-flutuante {
+  --flag-phase: 36deg;
   position: relative;
-  width: min(80%, 252px);
-  border-radius: 9px;
-  transform: translateY(0) rotate(-9deg) rotateY(-12deg);
-  box-shadow: 0 20px 36px #0318169e, 0 0 0 1px #f4ffd655;
-  animation: bandeira-flutuar 4.4s ease-in-out both;
+  width: min(86%, 286px);
+  opacity: .84;
+  transform: rotate(-8deg) rotateX(5deg) rotateY(-12deg);
+  filter: drop-shadow(0 11px 18px #0419168c);
+  animation: bandeira-flutuar 4.6s ease-in-out;
 }
-.bandeira-flutuante img { display: block; width: 100%; height: auto; border-radius: inherit; }
-.bandeira-flutuante::after {
-  position: absolute;
-  content: "";
-  inset: 0;
-  border-radius: inherit;
-  pointer-events: none;
-  background: linear-gradient(107deg, #0003, transparent 27%, #fff3 43%, #0003 60%, #fff2 80%, #0002);
+.bandeira-flutuante img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 5% 10% 7% 9%;
 }
+.flag-cloth { display: none; }
+
+@supports (width: 1cqw) and (transform: skewY(atan(1))) and (left: calc(sin(1deg) * 1%)) {
+  .bandeira-flutuante { container-type: inline-size; }
+  .bandeira-flutuante img { visibility: hidden; }
+  .flag-cloth {
+    display: block;
+    position: absolute;
+    inset: -12% -1% -12%;
+    mask-image: linear-gradient(100deg, #000d, #000 20% 58%, #0007 100%);
+  }
+  .flag-cloth > span {
+    /* As bordas vizinhas compartilham o mesmo ponto da onda. */
+    --edge-start: calc(var(--flag-phase) + var(--strip) * 31deg);
+    --edge-end: calc(var(--edge-start) + 31deg);
+    --amplitude: calc(.5 + var(--strip) * .04);
+    --wave-start: calc(sin(var(--edge-start)) * var(--amplitude));
+    --wave-end: calc(sin(var(--edge-end)) * (var(--amplitude) + .04));
+    --shade-start: calc((1 - cos(var(--edge-start))) * .24);
+    --shade-end: calc((1 - cos(var(--edge-end))) * .24);
+    --light-start: calc((1 + cos(var(--edge-start) + 28deg)) * .11);
+    --light-end: calc((1 + cos(var(--edge-end) + 28deg)) * .11);
+    position: absolute;
+    top: 12%;
+    bottom: 12%;
+    left: calc(1% + var(--strip) * 100cqw / 12);
+    width: calc(100cqw / 12 + .55px);
+    transform-origin: left center;
+    transform: translateY(calc(var(--wave-start) * 10%))
+      skewY(atan(calc((var(--wave-end) - var(--wave-start)) * .84)));
+    background-image:
+      linear-gradient(90deg, rgb(7 29 31 / var(--shade-start)), rgb(7 29 31 / var(--shade-end))),
+      linear-gradient(90deg, rgb(208 255 233 / var(--light-start)), rgb(208 255 233 / var(--light-end))),
+      url("./bandeira-brasil.webp");
+    background-size: 100% 100%, 100% 100%, 100cqw 100%;
+    background-position: 0 0, 0 0, calc(var(--strip) * -100cqw / 12) 0;
+    background-repeat: no-repeat;
+  }
+  .flag-cloth > span:last-child { width: calc(100cqw / 12); }
+}
+
 @keyframes bandeira-flutuar {
-  50% { transform: translateY(-10px) rotate(-6deg) rotateY(-6deg); }
+  0% { --flag-phase: 36deg; }
+  50% { transform: translateY(-7px) rotate(-5deg) rotateX(7deg) rotateY(-8deg); }
+  100% { --flag-phase: -324deg; }
 }
 
 .home-pulse {
@@ -248,7 +292,7 @@
   .home-intro { grid-template-columns: minmax(0, 1fr); gap: 13px; padding: clamp(18px, 6vw, 32px); }
   .home-intro h1 { font-size: clamp(2.35rem, 9vw, 4rem); }
   .flag-stage { width: min(75%, 300px); max-height: 182px; justify-self: center; }
-  .bandeira-flutuante { width: min(66%, 170px); }
+  .bandeira-flutuante { width: min(76%, 182px); }
   .flag-orbit { inset: 6% 9%; }
   .capa-leituras { grid-template-columns: minmax(0, 1fr); }
   .analises-secundarias { grid-template-rows: none; }
