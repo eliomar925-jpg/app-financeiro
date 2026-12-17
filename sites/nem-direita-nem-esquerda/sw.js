@@ -1,5 +1,5 @@
-const CACHE='ndne-v2.1.0-privacy';
-const STATIC=['./indicadores.js','./','./index.html','./dados.json','./fontes.json','./manifest.webmanifest','./metodologia.html','./api-docs.html','./privacidade.html','./leituras.css','./leituras.js','./inflacao-no-brasil.html','./desemprego-no-brasil.html','./pib-bahia-salvador.html'];
+const CACHE='ndne-v2.1.0-capa';
+const STATIC=['./indicadores.js','./','./index.html','./dados.json','./fontes.json','./manifest.webmanifest','./metodologia.html','./api-docs.html','./privacidade.html','./leituras.css','./capa.css','./bandeira-brasil.webp','./leituras.js','./inflacao-no-brasil.html','./desemprego-no-brasil.html','./pib-bahia-salvador.html'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(STATIC)).then(()=>self.skipWaiting()));});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('ndne-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));});
 self.addEventListener('fetch',e=>{
