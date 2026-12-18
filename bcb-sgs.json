@@ -1,9 +1,9 @@
 {
-  "coletado_em": "2026-12-17T15:51:44.163Z",
+  "coletado_em": "2026-12-18T00:43:53.588Z",
   "series": {
     "1": {
-      "data": "16/12/2026",
-      "valor": 5.7691,
+      "data": "17/12/2026",
+      "valor": 5.7256,
       "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.1/dados/ultimos/1?formato=json"
     },
     "4189": {
