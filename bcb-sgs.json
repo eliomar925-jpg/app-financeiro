@@ -1,9 +1,9 @@
 {
-  "coletado_em": "2026-12-18T15:50:11.318Z",
+  "coletado_em": "2026-12-19T00:38:01.346Z",
   "series": {
     "1": {
-      "data": "17/12/2026",
-      "valor": 5.7256,
+      "data": "18/12/2026",
+      "valor": 5.6807,
       "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.1/dados/ultimos/1?formato=json"
     },
     "4189": {
@@ -14,7 +14,7 @@
     "4478": {
       "data": "01/10/2026",
       "valor": 9382811.7,
-      "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.4478/dados/ultimos/1?formato=json"
+      "url": "https://www3.bcb.gov.br/sgspub/rest/odata/Valores?$filter=CodigoSerie%20eq%204478&$orderby=Data%20desc&$top=1"
     },
     "4583": {
       "data": "01/10/2026",
