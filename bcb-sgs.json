@@ -1,9 +1,9 @@
 {
-  "coletado_em": "2026-12-23T01:28:15.891Z",
+  "coletado_em": "2026-12-23T16:42:55.824Z",
   "series": {
     "1": {
-      "data": "22/12/2026",
-      "valor": 5.6635,
+      "data": "23/12/2026",
+      "valor": 5.6568,
       "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.1/dados/ultimos/1?formato=json"
     },
     "4189": {
@@ -47,8 +47,8 @@
       "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.5793/dados/ultimos/1?formato=json"
     },
     "13621": {
-      "data": "21/12/2026",
-      "valor": 355811,
+      "data": "22/12/2026",
+      "valor": 355728,
       "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.13621/dados/ultimos/1?formato=json"
     },
     "13762": {
