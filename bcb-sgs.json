@@ -1,9 +1,9 @@
 {
-  "coletado_em": "2026-12-30T01:54:22.869Z",
+  "coletado_em": "2026-12-30T17:06:20.344Z",
   "series": {
     "1": {
-      "data": "29/12/2026",
-      "valor": 5.6797,
+      "data": "30/12/2026",
+      "valor": 5.6768,
       "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.1/dados/ultimos/1?formato=json"
     },
     "4189": {
@@ -12,48 +12,48 @@
       "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.4189/dados/ultimos/1?formato=json"
     },
     "4478": {
-      "data": "01/10/2026",
-      "valor": 9382811.7,
+      "data": "01/11/2026",
+      "valor": 9477237.6,
       "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.4478/dados/ultimos/1?formato=json"
     },
     "4583": {
-      "data": "01/10/2026",
-      "valor": 75943.91,
+      "data": "01/11/2026",
+      "valor": 113399.77,
       "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.4583/dados/ultimos/1?formato=json"
     },
     "4616": {
-      "data": "01/10/2026",
-      "valor": 125000.97,
+      "data": "01/11/2026",
+      "valor": 100993.04,
       "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.4616/dados/ultimos/1?formato=json"
     },
     "4649": {
-      "data": "01/10/2026",
-      "valor": -49057.06,
+      "data": "01/11/2026",
+      "valor": 12406.73,
       "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.4649/dados/ultimos/1?formato=json"
     },
     "5727": {
-      "data": "01/10/2026",
-      "valor": 9.38,
+      "data": "01/11/2026",
+      "valor": 9.41,
       "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.5727/dados/ultimos/1?formato=json"
     },
     "5760": {
-      "data": "01/10/2026",
-      "valor": 8.99,
+      "data": "01/11/2026",
+      "valor": 9.04,
       "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.5760/dados/ultimos/1?formato=json"
     },
     "5793": {
-      "data": "01/10/2026",
-      "valor": 0.4,
+      "data": "01/11/2026",
+      "valor": 0.38,
       "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.5793/dados/ultimos/1?formato=json"
     },
     "13621": {
-      "data": "24/12/2026",
-      "valor": 356002,
+      "data": "29/12/2026",
+      "valor": 355482,
       "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.13621/dados/ultimos/1?formato=json"
     },
     "13762": {
-      "data": "01/10/2026",
-      "valor": 83.28,
+      "data": "01/11/2026",
+      "valor": 83.61,
       "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.13762/dados/ultimos/1?formato=json"
     },
     "23079": {
